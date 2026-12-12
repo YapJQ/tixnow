@@ -1,17 +1,25 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { AuthShell } from "@/components/auth-shell";
 import { getCurrentUser } from "@/lib/session";
 import { SignupForm } from "./signup-form";
 
 export default async function SignupPage() {
   if (await getCurrentUser()) redirect("/");
   return (
-    <div className="mx-auto max-w-sm">
-      <h1 className="mb-6 text-2xl font-bold">Create your account</h1>
+    <AuthShell
+      title="Create your account"
+      subtitle="Takes about ten seconds. You can start browsing right after."
+      footer={
+        <>
+          Already have an account?{" "}
+          <Link href="/login" className="font-semibold text-brand hover:underline">
+            Log in
+          </Link>
+        </>
+      }
+    >
       <SignupForm />
-      <p className="mt-4 text-sm text-zinc-500">
-        Already have an account? <Link href="/login" className="text-indigo-600 hover:underline">Log in</Link>
-      </p>
-    </div>
+    </AuthShell>
   );
 }

@@ -2,16 +2,26 @@
 
 import { useActionState } from "react";
 import { login } from "@/app/actions/auth";
-import { Field, FormError, SubmitButton } from "@/components/ui";
+import { Field, FormError, PasswordField, SubmitButton } from "@/components/ui";
 
 export function LoginForm() {
   const [state, action, pending] = useActionState(login, undefined);
   return (
-    <form action={action} className="space-y-4">
-      <FormError message={state?.error} />
-      <Field label="Email" name="email" defaultValue={state?.values?.email} type="email" autoComplete="email" required />
-      <Field label="Password" name="password" type="password" autoComplete="current-password" required />
-      <SubmitButton pending={pending}>Log in</SubmitButton>
+    <form action={action} noValidate className="space-y-5">
+      <FormError state={state} />
+      <Field
+        label="Email"
+        name="email"
+        defaultValue={state?.values?.email}
+        type="email"
+        inputMode="email"
+        autoComplete="email"
+        placeholder="you@example.com"
+      />
+      <PasswordField label="Password" name="password" autoComplete="current-password" minLength={1} />
+      <SubmitButton pending={pending} pendingLabel="Logging in…">
+        Log in
+      </SubmitButton>
     </form>
   );
 }

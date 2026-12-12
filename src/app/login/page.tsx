@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { AuthShell } from "@/components/auth-shell";
 import { getCurrentUser } from "@/lib/session";
 import { LoginForm } from "./login-form";
 
@@ -11,17 +12,24 @@ export default async function LoginPage({
   if (await getCurrentUser()) redirect("/");
   const { verify } = await searchParams;
   return (
-    <div className="mx-auto max-w-sm">
-      <h1 className="mb-6 text-2xl font-bold">Log in</h1>
+    <AuthShell
+      title="Welcome back"
+      subtitle="Log in to see your tickets and events."
+      footer={
+        <>
+          New here?{" "}
+          <Link href="/signup" className="font-semibold text-brand hover:underline">
+            Create an account
+          </Link>
+        </>
+      }
+    >
       {verify && (
-        <p className="mb-4 rounded-md bg-indigo-50 px-3 py-2 text-sm text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200">
+        <p className="mb-5 rounded-2xl bg-brand-soft px-4 py-3 text-sm font-medium text-brand">
           Account created. Check your email to verify it before logging in.
         </p>
       )}
       <LoginForm />
-      <p className="mt-4 text-sm text-zinc-500">
-        New here? <Link href="/signup" className="text-indigo-600 hover:underline">Create an account</Link>
-      </p>
-    </div>
+    </AuthShell>
   );
 }
