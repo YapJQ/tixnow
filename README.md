@@ -19,6 +19,7 @@ Ticket purchase, QR codes and check-in scanning are next.
 npm install
 cp .env.example .env      # then set SESSION_SECRET to a long random string
 npm run db:push           # creates the local SQLite database
+npm run db:seed           # optional: adds sample events to look at
 npm run dev               # http://localhost:3000
 ```
 

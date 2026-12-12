@@ -37,8 +37,9 @@ export async function signup(_: FormState, formData: FormData): Promise<FormStat
   }
 
   // Instant accounts: sign the user in straight away, no email or code.
+  // ?welcome=1 lets the home page celebrate the new account once.
   await createSession(user.id);
-  redirect("/");
+  redirect("/?welcome=1");
 }
 
 const loginSchema = z.object({
